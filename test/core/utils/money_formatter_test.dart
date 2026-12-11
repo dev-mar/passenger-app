@@ -29,5 +29,11 @@ void main() {
       expect(formatTripMoney(12.67), 'Bs 13.0');
       expect(formatTripMoney(12), 'Bs 12.0');
     });
+
+    test('otra moneda queda en enteros y con su código', () {
+      expect(formatTripMoney(12500.4, currencyCode: 'COP'), 'COP 12500');
+      expect(formatTripMoney(10.5, currencyCode: 'COP'), 'COP 11');
+      expect(formatTripMoney(12.36, currencyCode: 'BOB'), 'Bs 12.5');
+    });
   });
 }

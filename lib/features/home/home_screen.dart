@@ -35,6 +35,8 @@ import 'widgets/passenger_home_quick_trips_carousel.dart';
 import 'widgets/passenger_home_recent_list.dart';
 import 'widgets/passenger_home_where_to_cta.dart';
 
+const bool _kShowTexiRutaHomeEntry = false;
+
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -772,22 +774,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             actionLabel: l10n.homeChooseOriginDestination,
                             onPressed: _openNormalFlow,
                           ),
-                          const SizedBox(height: AppSpacing.xxx),
-                          SizedBox(
-                            width: double.infinity,
-                            height: 48,
-                            child: OutlinedButton(
-                              onPressed: () {
-                                TexiUiFeedback.lightTap();
-                                context.pushNamed(AppRouter.texiRuta);
-                              },
-                              child: Text(l10n.homeTexiRutaEntry),
+                          Visibility(
+                            visible: _kShowTexiRutaHomeEntry,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                const SizedBox(height: AppSpacing.xxx),
+                                SizedBox(
+                                  width: double.infinity,
+                                  height: 48,
+                                  child: OutlinedButton(
+                                    onPressed: () {
+                                      TexiUiFeedback.lightTap();
+                                      context.pushNamed(AppRouter.texiRuta);
+                                    },
+                                    child: Text(l10n.homeTexiRutaEntry),
+                                  ),
+                                ),
+                                const SizedBox(height: AppSpacing.xs),
+                                Text(
+                                  l10n.homeTexiRutaHint,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
                             ),
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            l10n.homeTexiRutaHint,
-                            style: Theme.of(context).textTheme.bodySmall,
                           ),
                           const SizedBox(height: AppSpacing.section),
                           _sectionLabel(context, l10n.homeShortcutsTitle),

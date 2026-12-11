@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import '../config/app_config.dart';
 import '../maps/passenger_google_maps_health.dart';
 import 'passenger_http_resilience.dart';
+import 'passenger_operating_places_client.dart';
 import 'request_policy_cache.dart';
 
 class PlaceSuggestion {
@@ -61,7 +62,8 @@ class PlacesAutocompleteService {
     final locationBucket = nearLat != null && nearLng != null
         ? '${nearLat.toStringAsFixed(3)},${nearLng.toStringAsFixed(3)}'
         : 'none';
-    final key = 's:$q:$locationBucket';
+    final components = await PassengerOperatingPlacesClient.instance.components();
+    final key = 's:$q:$locationBucket:$components';
     return _suggestionsCache.run(
       key: key,
       fetcher: () async {
@@ -76,8 +78,7 @@ class PlacesAutocompleteService {
             'key': apiKey,
             'language': 'es',
             'sessiontoken': sessionToken,
-
-            'components': 'country:bo',
+            'components': components,
           };
           if (nearLat != null && nearLng != null) {
             params['location'] = '$nearLat,$nearLng';
